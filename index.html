@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GQAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ash-green': '#1E8449',
+                        'ash-maroon': '#8B2346',
+                        'ash-dark': '#1a1a2e',
+                        'ash-darker': '#0f0f1a',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen relative">
+    
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="background.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col justify-center items-center p-4 lg:p-8 relative z-10 py-8 lg:py-4">
+        
+        <!-- Ash Project Section (Top) -->
+        <div class="text-center mb-6 lg:mb-10">
+            <div class="logo-container inline-block mb-3 lg:mb-4">
+                <img src="images/ASH_logo_final_999_white.png" alt="Ash Project Logo" class="h-16 lg:h-24 mx-auto">
+            </div>
+            <h1 class="text-3xl lg:text-5xl font-bold text-white mb-2">Ash Project</h1>
+            <p class="text-gray-300 text-sm lg:text-lg max-w-2xl mx-auto">
+                인간과 AI 협업의 미래를 구축하십시오
+            </p>
+        </div>
+        
+        <!-- Connecting Visual Element -->
+        <div class="relative w-full max-w-6xl mb-6 lg:mb-10">
+            <div class="flex justify-center">
+                <svg class="w-32 lg:w-48 h-12 lg:h-16" viewBox="0 0 200 60">
+                    <path d="M100 0 L100 20 L30 50" stroke="url(#greenGradient)" stroke-width="2" fill="none" opacity="0.5"/>
+                    <path d="M100 0 L100 20 L100 50" stroke="url(#mixedGradient)" stroke-width="2" fill="none" opacity="0.5"/>
+                    <path d="M100 0 L100 20 L170 50" stroke="url(#maroonGradient)" stroke-width="2" fill="none" opacity="0.5"/>
+                    <defs>
+                        <linearGradient id="greenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1E8449"/>
+                            <stop offset="100%" style="stop-color:#1E8449"/>
+                        </linearGradient>
+                        <linearGradient id="maroonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8B2346"/>
+                            <stop offset="100%" style="stop-color:#8B2346"/>
+                        </linearGradient>
+                        <linearGradient id="mixedGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1E8449"/>
+                            <stop offset="100%" style="stop-color:#8B2346"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Three Services Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8 w-full max-w-6xl px-4">
+            
+            <!-- Azolla (Left) -->
+            <div class="service-card glass-card rounded-2xl p-4 lg:p-6 border border-ash-green/30 hover:border-ash-green/60">
+                <div class="logo-container flex justify-center mb-3 lg:mb-4">
+                    <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl bg-white/10 flex items-center justify-center p-2 overflow-hidden">
+                        <img src="images/Azolla_logo_final_999_white.png" alt="Azolla Logo" class="w-full h-full object-contain">
+                    </div>
+                </div>
+                <h2 class="text-xl lg:text-2xl font-bold text-ash-green text-center mb-2">Azolla</h2>
+                <p class="text-gray-200 text-center text-sm lg:text-base mb-3 lg:mb-4">
+                    마이크로 기술 공유 플랫폼
+                </p>
+                <p class="text-gray-400 text-xs lg:text-sm text-center">
+                    짧고 핵심적인 세션을 통해 기술을 배우고 공유하십시오. 전문가와 연결되어 자신의 역량을 차근차근 키워나갈 수 있습니다.
+                </p>
+            </div>
+            
+            <!-- Hinnata (Center) -->
+            <div class="service-card glass-card rounded-2xl p-4 lg:p-6 border border-transparent hover:border-white/40 hinnata-card">
+                <div class="logo-container flex justify-center mb-3 lg:mb-4">
+                    <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl bg-white/10 flex items-center justify-center p-2 overflow-hidden">
+                        <img src="images/Hinnata_logo_final_999_white.png" alt="Hinnata Logo" class="w-full h-full object-contain">
+                    </div>
+                </div>
+                <h2 class="text-xl lg:text-2xl font-bold gradient-text text-center mb-2">Hinnata</h2>
+                <p class="text-gray-200 text-center text-sm lg:text-base mb-3 lg:mb-4">
+                    특수 목적형 AI 휴머노이드
+                </p>
+                <p class="text-gray-400 text-xs lg:text-sm text-center">
+                    특정 업무를 수행하기 위해 설계된 첨단 휴머노이드로, 고도화된 인공지능과 인간적인 상호작용을 매끄럽게 결합했습니다.
+                </p>
+            </div>
+            
+            <!-- Subra (Right) -->
+            <div class="service-card glass-card rounded-2xl p-4 lg:p-6 border border-ash-maroon/30 hover:border-ash-maroon/60">
+                <div class="logo-container flex justify-center mb-3 lg:mb-4">
+                    <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl bg-white/10 flex items-center justify-center p-2 overflow-hidden">
+                        <img src="images/Subra_logo_final_999_white.png" alt="Subra Logo" class="w-full h-full object-contain">
+                    </div>
+                </div>
+                <h2 class="text-xl lg:text-2xl font-bold text-ash-maroon text-center mb-2">Subra</h2>
+                <p class="text-gray-200 text-center text-sm lg:text-base mb-3 lg:mb-4">
+                    AI와 인간의 하이브리드 팀 구축
+                </p>
+                <p class="text-gray-400 text-xs lg:text-sm text-center">
+                    인간의 창의성과 AI의 효율성을 결합하여 강력한 협업 팀을 만드십시오. 미래의 업무 방식은 지능형 워크플로우 자동화입니다.
+                </p>
+            </div>
+            
+        </div>
+        
+        <!-- Footer -->
+        <div class="mt-6 lg:mt-10 text-center pb-4">
+            <p class="text-gray-400 text-xs lg:text-sm">
+                &copy; 2025 Ash Project. Pioneering Human-AI Synergy.
+            </p>
+        </div>
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
